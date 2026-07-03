@@ -3,9 +3,9 @@ package com.workflowhub.dto;
 import java.time.LocalDateTime;
 public class ErrorResponse {
 
-    private LocalDateTime timestamp;
-    private int status;
-    private String message;
+    private final LocalDateTime timestamp;
+    private final int status;
+    private final String message;
 
     public ErrorResponse(LocalDateTime timestamp, int status, String message) {
         this.timestamp = timestamp;
@@ -17,23 +17,12 @@ public class ErrorResponse {
         return timestamp;
     }
 
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
-
     public int getStatus() {
         return status;
-    }
-
-    public void setStatus(int status) {
-        this.status = status;
     }
 
     public String getMessage() {
         return message;
     }
 
-    public void setMessage(String message) {
-        this.message = message;
-    }
 }

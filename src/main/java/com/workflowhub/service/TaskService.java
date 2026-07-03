@@ -1,52 +1,50 @@
 package com.workflowhub.service;
 
-import com.workflowhub.controller.TaskController;
+import com.workflowhub.dto.CreateTaskRequest;
 import com.workflowhub.exception.TaskNotFoundException;
+import com.workflowhub.mapper.TaskMapper;
 import com.workflowhub.model.Task;
+import com.workflowhub.repository.TaskRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
-import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 @Service
 public class TaskService {
 
-    private final List<Task> tasks = new ArrayList<>();
-    private Long nextId = 1L;
+    private final TaskRepository taskRepository;
 
-    public Task createTask(@RequestBody Task task) {
-        task.setId(nextId);
-        nextId++;
-        tasks.add(task);
-        return task;
+    private final TaskMapper taskMapper;
+
+    public TaskService(TaskRepository taskRepository, TaskMapper taskMapper) {
+        this.taskRepository = taskRepository;
+        this.taskMapper = taskMapper;
+    }
+
+    public Task createTask(CreateTaskRequest request) {
+        Task task = taskMapper.toEntity(request);
+        return taskRepository.save(task);
     }
 
     public List<Task> getAllTasks() {
-        return tasks;
+        return taskRepository.findAll();
     }
 
     public Task getTaskById(Long id) {
-        for (Task t: tasks) {
-            if (t.getId().equals(id)) {
-                return t;
-            }
-        }
-        throw new TaskNotFoundException(id);
+        return taskRepository.findById(id)
+                .orElseThrow(() -> new TaskNotFoundException(id));
     }
 
     public void deleteTask(Long id) {
-        Iterator<Task> iterator = tasks.iterator();
-        while (iterator.hasNext()) {
-            Task task = iterator.next();
-            if(task.getId().equals(id)) {
-                iterator.remove();
-                return;
-            }
-        }
-        throw new TaskNotFoundException(id);
+        Task task = getTaskById(id);
+        taskRepository.delete(task);
+    }
+
+    public Task updateTask(Long id, Task task) {
+        Task existingTask = getTaskById(id);
+        existingTask.setTitle(task.getTitle());
+        existingTask.setDescription(task.getDescription());
+        existingTask.setStatus(task.getStatus());
+        existingTask.setPriority(task.getPriority());
+        return taskRepository.save(existingTask);
     }
 }

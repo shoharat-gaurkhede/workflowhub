@@ -1,14 +1,14 @@
 package com.workflowhub.controller;
 
+import com.workflowhub.dto.CreateTaskRequest;
 import com.workflowhub.model.Task;
 import com.workflowhub.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
+@RequestMapping("/tasks")
 public class TaskController {
 
 
@@ -18,29 +18,29 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    @PostMapping("/tasks")
-    public Task createTask(@Valid   @RequestBody Task task) {
-        return taskService.createTask(task);
+    @PostMapping
+    public Task createTask(@Valid  @RequestBody CreateTaskRequest request) {
+        return taskService.createTask(request);
     }
 
-    @GetMapping("/tasks")
+    @GetMapping
     public List<Task> getAllTasks() {
         return taskService.getAllTasks();
     }
 
-    @GetMapping("/tasks/{id}")
+    @GetMapping("/{id}")
     public Task getTaskById (@PathVariable Long id) {
         return taskService.getTaskById(id);
     }
 
-    @DeleteMapping("/tasks/{id}")
+    @DeleteMapping("/{id}")
     public void deleteTask(@PathVariable Long id) {
         taskService.deleteTask(id);
     }
 
-    @PostMapping("/projects")
-    public String projects() {
-        return "projct created";
+    @PutMapping("/{id}")
+    public Task updateTask(@PathVariable Long id ,@Valid @RequestBody Task task) {
+        return taskService.updateTask(id,task);
     }
 
 }

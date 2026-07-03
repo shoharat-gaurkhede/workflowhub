@@ -1,22 +1,35 @@
 package com.workflowhub.model;
 
+import com.workflowhub.domain.Priority;
+import com.workflowhub.domain.TaskStatus;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+@Entity
 public class Task {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @NotBlank
     @Size(min = 3, max = 100)
     private String title;
     @NotBlank
     private String description;
-    @NotBlank
-    private String status;
-    @NotBlank
-    private String priority;
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    private TaskStatus status;
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    private Priority priority;
 
-    public Task(Long id, String title, String description, String status, String priority) {
-        this.id = id;
+
+    public Task() {
+    }
+
+    public Task(String title, String description, TaskStatus status, Priority priority) {
         this.title = title;
         this.description = description;
         this.status = status;
@@ -25,10 +38,6 @@ public class Task {
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getTitle() {
@@ -47,19 +56,19 @@ public class Task {
         this.description = description;
     }
 
-    public String getStatus() {
+    public TaskStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(TaskStatus status) {
         this.status = status;
     }
 
-    public String getPriority() {
+    public Priority getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(Priority priority) {
         this.priority = priority;
     }
 }
