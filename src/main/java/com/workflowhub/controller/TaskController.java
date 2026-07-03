@@ -1,6 +1,8 @@
 package com.workflowhub.controller;
 
 import com.workflowhub.dto.CreateTaskRequest;
+import com.workflowhub.dto.TaskResponse;
+import com.workflowhub.dto.UpdateTaskRequest;
 import com.workflowhub.model.Task;
 import com.workflowhub.service.TaskService;
 import jakarta.validation.Valid;
@@ -19,17 +21,17 @@ public class TaskController {
     }
 
     @PostMapping
-    public Task createTask(@Valid  @RequestBody CreateTaskRequest request) {
-        return taskService.createTask(request);
+    public TaskResponse createTask(@Valid  @RequestBody CreateTaskRequest request) {
+         return taskService.createTask(request);
     }
 
     @GetMapping
-    public List<Task> getAllTasks() {
+    public List<TaskResponse> getAllTasks() {
         return taskService.getAllTasks();
     }
 
     @GetMapping("/{id}")
-    public Task getTaskById (@PathVariable Long id) {
+    public TaskResponse getTaskById (@PathVariable Long id) {
         return taskService.getTaskById(id);
     }
 
@@ -39,8 +41,8 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public Task updateTask(@PathVariable Long id ,@Valid @RequestBody Task task) {
-        return taskService.updateTask(id,task);
+    public TaskResponse updateTask(@PathVariable Long id ,@Valid @RequestBody UpdateTaskRequest request) {
+        return taskService.updateTask(id,request);
     }
 
 }
