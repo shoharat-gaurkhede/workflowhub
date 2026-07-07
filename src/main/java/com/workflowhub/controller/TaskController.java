@@ -5,11 +5,10 @@ import com.workflowhub.domain.TaskStatus;
 import com.workflowhub.dto.CreateTaskRequest;
 import com.workflowhub.dto.TaskResponse;
 import com.workflowhub.dto.UpdateTaskRequest;
-import com.workflowhub.model.Task;
 import com.workflowhub.service.TaskService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -32,13 +31,16 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<TaskResponse> getAllTasks() {
-        return taskService.getAllTasks();
+    public ResponseEntity<Page<TaskResponse>> getAllTasks(@RequestParam(defaultValue = "0") int page,
+                                                          @RequestParam(defaultValue = "10") int size) {
+        Page<TaskResponse> response = taskService.getAllTasks(page,size);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}")
-    public TaskResponse getTaskById (@PathVariable Long id) {
-        return taskService.getTaskById(id);
+    public ResponseEntity<TaskResponse> getTaskById (@PathVariable Long id) {
+        TaskResponse response = taskService.getTaskById(id);
+        return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/{id}")
@@ -48,22 +50,27 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public TaskResponse updateTask(@PathVariable Long id ,@Valid @RequestBody UpdateTaskRequest request) {
-        return taskService.updateTask(id,request);
+    public ResponseEntity<TaskResponse> updateTask(@PathVariable Long id ,@Valid @RequestBody UpdateTaskRequest request) {
+
+        TaskResponse response = taskService.updateTask(id,request);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/status/{status}")
-    public List<TaskResponse> getTasksByStatus(@PathVariable TaskStatus status) {
-        return taskService.getTasksByStatus(status);
+    public ResponseEntity<List<TaskResponse>> getTasksByStatus(@PathVariable TaskStatus status) {
+        List<TaskResponse> responses = taskService.getTasksByStatus(status);
+        return ResponseEntity.ok(responses);
     }
 
     @GetMapping("/priority/{priority}")
-    public List<TaskResponse> getTasksByPriority(@PathVariable Priority priority) {
-        return taskService.getTasksByPriority(priority);
+    public ResponseEntity<List<TaskResponse>> getTasksByPriority(@PathVariable Priority priority) {
+        List<TaskResponse> response = taskService.getTasksByPriority(priority);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/title/{title}")
-    public List<TaskResponse> getTaskByTitle(@PathVariable String title) {
-        return taskService.getTitleContontainingIgnoreCase(title);
+    public ResponseEntity<List<TaskResponse>> getTasksByTitle(@PathVariable String title) {
+        List<TaskResponse> response = taskService.getTitleContontainingIgnoreCase(title);
+        return ResponseEntity.ok(response);
     }
 }

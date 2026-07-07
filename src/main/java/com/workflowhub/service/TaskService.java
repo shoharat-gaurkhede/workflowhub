@@ -9,6 +9,9 @@ import com.workflowhub.exception.TaskNotFoundException;
 import com.workflowhub.mapper.TaskMapper;
 import com.workflowhub.model.Task;
 import com.workflowhub.repository.TaskRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -67,5 +70,11 @@ public class TaskService {
     public List<TaskResponse> getTitleContontainingIgnoreCase(String title) {
         List<Task>  tasks = taskRepository.findByTitleContainingIgnoreCase(title);
         return taskMapper.toResponseList(tasks);
+    }
+
+    public Page<TaskResponse> getAllTasks(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Task> taskPage = taskRepository.findAll(pageable);
+        return taskPage.map(taskMapper :: toResponse);
     }
 }
