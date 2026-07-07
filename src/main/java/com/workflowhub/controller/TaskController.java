@@ -8,6 +8,9 @@ import com.workflowhub.dto.UpdateTaskRequest;
 import com.workflowhub.model.Task;
 import com.workflowhub.service.TaskService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -23,8 +26,9 @@ public class TaskController {
     }
 
     @PostMapping
-    public TaskResponse createTask(@Valid  @RequestBody CreateTaskRequest request) {
-         return taskService.createTask(request);
+    public ResponseEntity<TaskResponse> createTask(@Valid  @RequestBody CreateTaskRequest request) {
+         TaskResponse response = taskService.createTask(request);
+         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping
@@ -38,8 +42,9 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteTask(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
         taskService.deleteTask(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")
