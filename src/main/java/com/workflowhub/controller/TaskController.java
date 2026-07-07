@@ -1,5 +1,6 @@
 package com.workflowhub.controller;
 
+import com.workflowhub.domain.TaskStatus;
 import com.workflowhub.dto.CreateTaskRequest;
 import com.workflowhub.dto.TaskResponse;
 import com.workflowhub.dto.UpdateTaskRequest;
@@ -43,6 +44,11 @@ public class TaskController {
     @PutMapping("/{id}")
     public TaskResponse updateTask(@PathVariable Long id ,@Valid @RequestBody UpdateTaskRequest request) {
         return taskService.updateTask(id,request);
+    }
+
+    @GetMapping("/status/{status}")
+    public List<TaskResponse> getTasksByStatus(@PathVariable TaskStatus status) {
+        return taskService.getTasksByStatus(status);
     }
 
 }

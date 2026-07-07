@@ -1,5 +1,6 @@
 package com.workflowhub.service;
 
+import com.workflowhub.domain.TaskStatus;
 import com.workflowhub.dto.CreateTaskRequest;
 import com.workflowhub.dto.TaskResponse;
 import com.workflowhub.dto.UpdateTaskRequest;
@@ -50,5 +51,10 @@ public class TaskService {
         Task existingTask = findTaskById(id);
         taskMapper.updateTask(existingTask,request);
         return taskMapper.toResponse(taskRepository.save(existingTask));
+    }
+
+    public List<TaskResponse> getTasksByStatus(TaskStatus status) {
+        List<Task> tasks = taskRepository.findByStatus(status);
+        return taskMapper.toResponseList(tasks);
     }
 }
