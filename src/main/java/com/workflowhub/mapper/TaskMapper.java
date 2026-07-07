@@ -27,13 +27,10 @@ public class TaskMapper {
     }
 
     public List<TaskResponse> toResponseList(List<Task> tasks) {
-        List<TaskResponse> responses = new ArrayList<>();
 
-        for (Task task : tasks) {
-            responses.add(toResponse(task));
-        }
-
-        return responses;
+        return tasks.stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     public void updateTask(Task existingTask, UpdateTaskRequest request) {

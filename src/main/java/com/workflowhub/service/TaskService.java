@@ -33,10 +33,6 @@ public class TaskService {
         return taskMapper.toResponse(savedTask);
     }
 
-    public List<TaskResponse> getAllTasks() {
-        return taskMapper.toResponseList(taskRepository.findAll());
-    }
-
     public TaskResponse getTaskById(Long id) {
         Task task =  findTaskById(id);
         return taskMapper.toResponse(task);
@@ -67,7 +63,7 @@ public class TaskService {
         return taskMapper.toResponseList(tasks);
     }
 
-    public List<TaskResponse> getTitleContontainingIgnoreCase(String title) {
+    public List<TaskResponse> getTitleContainingIgnoreCase(String title) {
         List<Task>  tasks = taskRepository.findByTitleContainingIgnoreCase(title);
         return taskMapper.toResponseList(tasks);
     }

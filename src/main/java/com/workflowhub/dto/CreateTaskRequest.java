@@ -4,13 +4,14 @@ import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class CreateTaskRequest {
 
     @NotBlank
     private String title;
 
-    @NotBlank
+    @NotBlank@Size(min = 3 , max = 300)
     private String description;
 
     @NotNull

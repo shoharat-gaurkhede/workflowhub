@@ -13,7 +13,7 @@ public class ValidationErrorResponse {
         this.timestamp = timestamp;
         this.status = status;
         this.message = message;
-        this.errors = errors;
+        this.errors = List.copyOf(errors);
     }
 
     public LocalDateTime getTimestamp() {

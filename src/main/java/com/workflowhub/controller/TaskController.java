@@ -70,7 +70,7 @@ public class TaskController {
 
     @GetMapping("/title/{title}")
     public ResponseEntity<List<TaskResponse>> getTasksByTitle(@PathVariable String title) {
-        List<TaskResponse> response = taskService.getTitleContontainingIgnoreCase(title);
+        List<TaskResponse> response = taskService.getTitleContainingIgnoreCase(title);
         return ResponseEntity.ok(response);
     }
 }
