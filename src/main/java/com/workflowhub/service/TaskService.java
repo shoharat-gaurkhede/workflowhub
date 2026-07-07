@@ -1,5 +1,6 @@
 package com.workflowhub.service;
 
+import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
 import com.workflowhub.dto.CreateTaskRequest;
 import com.workflowhub.dto.TaskResponse;
@@ -55,6 +56,16 @@ public class TaskService {
 
     public List<TaskResponse> getTasksByStatus(TaskStatus status) {
         List<Task> tasks = taskRepository.findByStatus(status);
+        return taskMapper.toResponseList(tasks);
+    }
+
+    public List<TaskResponse> getTasksByPriority(Priority priority) {
+        List<Task> tasks = taskRepository.findByPriority(priority);
+        return taskMapper.toResponseList(tasks);
+    }
+
+    public List<TaskResponse> getTitleContontainingIgnoreCase(String title) {
+        List<Task>  tasks = taskRepository.findByTitleContainingIgnoreCase(title);
         return taskMapper.toResponseList(tasks);
     }
 }

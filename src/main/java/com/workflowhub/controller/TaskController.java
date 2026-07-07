@@ -1,5 +1,6 @@
 package com.workflowhub.controller;
 
+import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
 import com.workflowhub.dto.CreateTaskRequest;
 import com.workflowhub.dto.TaskResponse;
@@ -51,4 +52,13 @@ public class TaskController {
         return taskService.getTasksByStatus(status);
     }
 
+    @GetMapping("/priority/{priority}")
+    public List<TaskResponse> getTasksByPriority(@PathVariable Priority priority) {
+        return taskService.getTasksByPriority(priority);
+    }
+
+    @GetMapping("/title/{title}")
+    public List<TaskResponse> getTaskByTitle(@PathVariable String title) {
+        return taskService.getTitleContontainingIgnoreCase(title);
+    }
 }
