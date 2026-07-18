@@ -7,6 +7,7 @@ import com.workflowhub.task.model.Task;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -35,7 +36,7 @@ public class Project {
     @OneToMany(mappedBy = "project",
     cascade = CascadeType.ALL,
     orphanRemoval = true)
-    private List<Task> tasks;
+    private List<Task> tasks = new ArrayList<>();
 
     public Project() {
     }
@@ -112,5 +113,15 @@ public class Project {
 
     public void setTasks(List<Task> tasks) {
         this.tasks = tasks;
+    }
+
+    public void addTask(Task task) {
+        tasks.add(task);
+        task.setProject(this);
+    }
+
+    public void removeTask(Task task){
+        tasks.remove(task);
+        task.setProject(null);
     }
 }
