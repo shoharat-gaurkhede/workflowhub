@@ -1,19 +1,16 @@
-package com.workflowhub.dto;
+package com.workflowhub.common.response;
 
 import java.time.LocalDateTime;
-import java.util.List;
+public class ErrorResponse {
 
-public class ValidationErrorResponse {
     private final LocalDateTime timestamp;
     private final int status;
     private final String message;
-    private final List<String> errors;
 
-    public ValidationErrorResponse(LocalDateTime timestamp, int status, String message, List<String> errors) {
+    public ErrorResponse(LocalDateTime timestamp, int status, String message) {
         this.timestamp = timestamp;
         this.status = status;
         this.message = message;
-        this.errors = List.copyOf(errors);
     }
 
     public LocalDateTime getTimestamp() {
@@ -28,7 +25,4 @@ public class ValidationErrorResponse {
         return message;
     }
 
-    public List<String> getErrors() {
-        return errors;
-    }
 }

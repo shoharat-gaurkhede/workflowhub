@@ -1,7 +1,8 @@
-package com.workflowhub.model;
+package com.workflowhub.task.model;
 
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
+import com.workflowhub.project.entity.Project;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -13,18 +14,26 @@ public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @NotBlank
-    @Size(min = 3, max = 100)
+
     private String title;
-    @NotBlank
+
     private String description;
-    @NotNull
     @Enumerated(EnumType.STRING)
     private TaskStatus status;
-    @NotNull
     @Enumerated(EnumType.STRING)
     private Priority priority;
 
+    @ManyToOne
+    @JoinColumn(name = "project_id")
+    private Project project;
+
+    public Project getProject() {
+        return project;
+    }
+
+    public void setProject(Project project) {
+        this.project = project;
+    }
 
     public Task() {
     }

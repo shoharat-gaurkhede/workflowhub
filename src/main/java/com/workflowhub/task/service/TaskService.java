@@ -1,14 +1,14 @@
-package com.workflowhub.service;
+package com.workflowhub.task.service;
 
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
-import com.workflowhub.dto.CreateTaskRequest;
-import com.workflowhub.dto.TaskResponse;
-import com.workflowhub.dto.UpdateTaskRequest;
-import com.workflowhub.exception.TaskNotFoundException;
-import com.workflowhub.mapper.TaskMapper;
-import com.workflowhub.model.Task;
-import com.workflowhub.repository.TaskRepository;
+import com.workflowhub.task.dto.CreateTaskRequest;
+import com.workflowhub.task.dto.TaskResponse;
+import com.workflowhub.task.dto.UpdateTaskRequest;
+import com.workflowhub.task.exception.TaskNotFoundException;
+import com.workflowhub.task.mapper.TaskMapper;
+import com.workflowhub.task.model.Task;
+import com.workflowhub.task.repository.TaskRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -47,7 +47,7 @@ public class TaskService {
         taskRepository.delete(task);
     }
 
-    public TaskResponse updateTask(Long id,UpdateTaskRequest request) {
+    public TaskResponse updateTask(Long id, UpdateTaskRequest request) {
         Task existingTask = findTaskById(id);
         taskMapper.updateTask(existingTask,request);
         return taskMapper.toResponse(taskRepository.save(existingTask));

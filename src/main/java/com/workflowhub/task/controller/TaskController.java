@@ -1,11 +1,11 @@
-package com.workflowhub.controller;
+package com.workflowhub.task.controller;
 
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
-import com.workflowhub.dto.CreateTaskRequest;
-import com.workflowhub.dto.TaskResponse;
-import com.workflowhub.dto.UpdateTaskRequest;
-import com.workflowhub.service.TaskService;
+import com.workflowhub.task.dto.CreateTaskRequest;
+import com.workflowhub.task.dto.TaskResponse;
+import com.workflowhub.task.dto.UpdateTaskRequest;
+import com.workflowhub.task.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;

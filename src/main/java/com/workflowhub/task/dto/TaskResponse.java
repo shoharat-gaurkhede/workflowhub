@@ -1,4 +1,4 @@
-package com.workflowhub.dto;
+package com.workflowhub.task.dto;
 
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;

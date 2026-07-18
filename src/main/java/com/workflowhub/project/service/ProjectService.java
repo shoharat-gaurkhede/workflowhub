@@ -1,0 +1,67 @@
+package com.workflowhub.project.service;
+
+
+import com.workflowhub.project.dto.CreateProjectRequest;
+import com.workflowhub.project.dto.ProjectResponse;
+import com.workflowhub.project.dto.UpdateProjectRequest;
+import com.workflowhub.project.entity.Project;
+import com.workflowhub.project.exception.InvalidDateException;
+import com.workflowhub.project.exception.ProjectNotFoundException;
+import com.workflowhub.project.mapper.ProjectMapper;
+import com.workflowhub.project.repository.ProjectRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+public class ProjectService {
+
+    private final ProjectRepository projectRepository;
+
+    private final ProjectMapper projectMapper;
+
+    public ProjectService(ProjectRepository projectRepository, ProjectMapper projectMapper) {
+        this.projectRepository = projectRepository;
+        this.projectMapper = projectMapper;
+    }
+
+    public void validateDate(LocalDate startDate, LocalDate dueDate) {
+        if (dueDate.isBefore(startDate)) {
+            throw new InvalidDateException();
+        }
+    }
+
+    public ProjectResponse createProject(CreateProjectRequest request) {
+        validateDate(request.getStartDate(),request.getDueDate());
+        Project project = projectMapper.toEntity(request);
+        Project savedProject = projectRepository.save(project);
+        return projectMapper.toResponse(savedProject);
+    }
+
+    public List<ProjectResponse> getAllProjects() {
+        List<Project> projects = projectRepository.findAll();
+        return projectMapper.toResponseList(projects);
+    }
+
+    private Project findById(Long id) {
+        return projectRepository.findById(id).orElseThrow(() -> new ProjectNotFoundException(id));
+    }
+
+    public ProjectResponse getProjectById(Long id) {
+        Project project = findById(id);
+        return projectMapper.toResponse(project);
+    }
+
+    public ProjectResponse updateProject(Long id, UpdateProjectRequest request) {
+        validateDate(request.getStartDate(),request.getDueDate());
+        Project project = findById(id);
+        projectMapper.updateEntity(project,request);
+        return projectMapper.toResponse(projectRepository.save(project));
+    }
+
+    public void deleteProject(Long id) {
+        Project project = findById(id);
+        projectRepository.delete(project);
+    }
+}

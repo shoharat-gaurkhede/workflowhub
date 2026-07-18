@@ -1,4 +1,4 @@
-package com.workflowhub.exception;
+package com.workflowhub.task.exception;
 
 public class TaskNotFoundException extends RuntimeException {
 

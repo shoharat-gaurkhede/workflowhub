@@ -1,13 +1,12 @@
-package com.workflowhub.mapper;
+package com.workflowhub.task.mapper;
 
 
-import com.workflowhub.dto.CreateTaskRequest;
-import com.workflowhub.dto.TaskResponse;
-import com.workflowhub.dto.UpdateTaskRequest;
-import com.workflowhub.model.Task;
+import com.workflowhub.task.dto.CreateTaskRequest;
+import com.workflowhub.task.dto.TaskResponse;
+import com.workflowhub.task.dto.UpdateTaskRequest;
+import com.workflowhub.task.model.Task;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Component
