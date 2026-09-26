@@ -7,8 +7,10 @@ import com.workflowhub.project.dto.UpdateProjectRequest;
 import com.workflowhub.project.service.ProjectService;
 import com.workflowhub.task.dto.CreateTaskRequest;
 import com.workflowhub.task.dto.TaskResponse;
+import com.workflowhub.task.mapper.TaskMapper;
 import com.workflowhub.task.service.TaskService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -24,10 +26,9 @@ public class ProjectController {
 
     private final TaskService taskService;
 
-
-
-    public ProjectController(ProjectService projectService) {
+    public ProjectController(ProjectService projectService, TaskService taskService) {
         this.projectService = projectService;
+        this.taskService = taskService;
     }
 
     @PostMapping
@@ -36,11 +37,7 @@ public class ProjectController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping
-    public ResponseEntity<List<ProjectResponse>> getAllProjects() {
-        List<ProjectResponse> response = projectService.getAllProjects();
-        return ResponseEntity.ok(response);
-    }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<ProjectResponse> getProjectById(@PathVariable Long id) {
@@ -60,7 +57,18 @@ public class ProjectController {
         return ResponseEntity.noContent().build();
     }
 
-    
+    @PostMapping("/{projectId}/tasks")
+    public ResponseEntity<TaskResponse> createTask(
+            @PathVariable Long projectId,
+            @Valid @RequestBody CreateTaskRequest request) {
+        TaskResponse response = taskService.createTask(projectId,request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
 
+    @GetMapping
+    public ResponseEntity<Page<ProjectResponse>> getAllProjects(@RequestParam int page, @RequestParam int size) {
+        Page<ProjectResponse> response = projectService.getAllProjects(page , size);
+        return ResponseEntity.ok(response);
+    }
 
 }

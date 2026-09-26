@@ -4,9 +4,6 @@ import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
 import com.workflowhub.project.entity.Project;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 @Entity
 public class Task {
@@ -23,7 +20,7 @@ public class Task {
     @Enumerated(EnumType.STRING)
     private Priority priority;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id")
     private Project project;
 

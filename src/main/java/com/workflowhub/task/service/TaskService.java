@@ -2,6 +2,9 @@ package com.workflowhub.task.service;
 
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
+import com.workflowhub.project.entity.Project;
+import com.workflowhub.project.exception.ProjectNotFoundException;
+import com.workflowhub.project.repository.ProjectRepository;
 import com.workflowhub.task.dto.CreateTaskRequest;
 import com.workflowhub.task.dto.TaskResponse;
 import com.workflowhub.task.dto.UpdateTaskRequest;
@@ -21,14 +24,23 @@ public class TaskService {
     private final TaskRepository taskRepository;
 
     private final TaskMapper taskMapper;
+    private final ProjectRepository projectRepository;
 
-    public TaskService(TaskRepository taskRepository, TaskMapper taskMapper) {
+    public TaskService(TaskRepository taskRepository, TaskMapper taskMapper,
+                       ProjectRepository projectRepository) {
         this.taskRepository = taskRepository;
         this.taskMapper = taskMapper;
+        this.projectRepository = projectRepository;
     }
 
-    public TaskResponse createTask(CreateTaskRequest request) {
+    private Project findProjectByid(Long projectId) {
+        return projectRepository.findById(projectId).orElseThrow(() -> new ProjectNotFoundException(projectId));
+    }
+
+    public TaskResponse createTask(Long projectId, CreateTaskRequest request) {
+        Project project = findProjectByid(projectId);
         Task task = taskMapper.toEntity(request);
+        project.addTask(task);
         Task savedTask = taskRepository.save(task);
         return taskMapper.toResponse(savedTask);
     }

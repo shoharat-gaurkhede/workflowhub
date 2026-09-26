@@ -25,8 +25,8 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<TaskResponse> createTask(@Valid  @RequestBody CreateTaskRequest request) {
-         TaskResponse response = taskService.createTask(request);
+    public ResponseEntity<TaskResponse> createTask(Long projectId,@Valid  @RequestBody CreateTaskRequest request) {
+         TaskResponse response = taskService.createTask(projectId, request);
          return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 

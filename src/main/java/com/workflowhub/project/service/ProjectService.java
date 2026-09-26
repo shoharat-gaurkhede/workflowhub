@@ -9,6 +9,7 @@ import com.workflowhub.project.exception.InvalidDateException;
 import com.workflowhub.project.exception.ProjectNotFoundException;
 import com.workflowhub.project.mapper.ProjectMapper;
 import com.workflowhub.project.repository.ProjectRepository;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -39,8 +40,8 @@ public class ProjectService {
         return projectMapper.toResponse(savedProject);
     }
 
-    public List<ProjectResponse> getAllProjects() {
-        List<Project> projects = projectRepository.findAll();
+    public Page<ProjectResponse> getAllProjects() {
+        Page<Project> projects = projectRepository.findAll();
         return projectMapper.toResponseList(projects);
     }
 
@@ -48,8 +49,12 @@ public class ProjectService {
         return projectRepository.findById(id).orElseThrow(() -> new ProjectNotFoundException(id));
     }
 
+    private Project findByIdWithTasks(Long id) {
+        return projectRepository.findByIdWithTasks(id).orElseThrow(() -> new ProjectNotFoundException(id));
+    }
+
     public ProjectResponse getProjectById(Long id) {
-        Project project = findById(id);
+        Project project = findByIdWithTasks(id);
         return projectMapper.toResponse(project);
     }
 

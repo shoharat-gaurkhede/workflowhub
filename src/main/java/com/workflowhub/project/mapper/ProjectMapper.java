@@ -23,7 +23,8 @@ public class ProjectMapper {
     }
 
     public ProjectResponse toResponse(Project project) {
-        return new ProjectResponse(project.getId(), project.getName(), project.getDescription(), project.getStatus(),project.getPriority(),project.getStartDate(),project.getDueDate());
+        System.out.println(project.getTasks().size());
+        return new ProjectResponse(project.getId(), project.getName(), project.getDescription(), project.getStatus(),project.getPriority(),project.getStartDate(),project.getDueDate(),List.of());
     }
 
     public List<ProjectResponse> toResponseList(List<Project> projects) {
@@ -38,5 +39,6 @@ public class ProjectMapper {
         project.setDueDate(request.getDueDate());
         project.setStartDate(request.getStartDate());
     }
+
 
 }
