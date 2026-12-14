@@ -3,6 +3,7 @@ package com.workflowhub.project.service;
 
 import com.workflowhub.project.dto.CreateProjectRequest;
 import com.workflowhub.project.dto.ProjectResponse;
+import com.workflowhub.project.dto.ProjectSummaryResponse;
 import com.workflowhub.project.dto.UpdateProjectRequest;
 import com.workflowhub.project.entity.Project;
 import com.workflowhub.project.exception.InvalidDateException;
@@ -42,10 +43,10 @@ public class ProjectService {
         return projectMapper.toResponse(savedProject);
     }
 
-    public Page<ProjectResponse> getAllProjects(int page, int size) {
+    public Page<ProjectSummaryResponse> getAllProjects(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<Project> projects = projectRepository.findAll(pageable);
-        return projects.map(projectMapper :: toResponse);
+        return projects.map(projectMapper :: toSummaryResponse);
     }
 
     private Project findById(Long id) {

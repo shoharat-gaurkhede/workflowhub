@@ -3,6 +3,7 @@ package com.workflowhub.project.controller;
 
 import com.workflowhub.project.dto.CreateProjectRequest;
 import com.workflowhub.project.dto.ProjectResponse;
+import com.workflowhub.project.dto.ProjectSummaryResponse;
 import com.workflowhub.project.dto.UpdateProjectRequest;
 import com.workflowhub.project.service.ProjectService;
 import com.workflowhub.task.dto.CreateTaskRequest;
@@ -64,8 +65,8 @@ public class ProjectController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<ProjectResponse>> getAllProjects(@RequestParam int page, @RequestParam int size) {
-        Page<ProjectResponse> response = projectService.getAllProjects(page , size);
+    public ResponseEntity<Page<ProjectSummaryResponse>> getAllProjects(@RequestParam int page, @RequestParam int size) {
+        Page<ProjectSummaryResponse> response = projectService.getAllProjects(page , size);
         return ResponseEntity.ok(response);
     }
 
