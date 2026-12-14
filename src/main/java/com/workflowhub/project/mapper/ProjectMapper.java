@@ -5,7 +5,6 @@ import com.workflowhub.project.dto.ProjectResponse;
 import com.workflowhub.project.dto.UpdateProjectRequest;
 import com.workflowhub.project.entity.Project;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 
 @Component
@@ -39,6 +38,4 @@ public class ProjectMapper {
         project.setDueDate(request.getDueDate());
         project.setStartDate(request.getStartDate());
     }
-
-
 }

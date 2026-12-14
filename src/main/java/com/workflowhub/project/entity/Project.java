@@ -5,7 +5,6 @@ import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.ProjectStatus;
 import com.workflowhub.task.model.Task;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;

@@ -7,13 +7,11 @@ import com.workflowhub.project.dto.UpdateProjectRequest;
 import com.workflowhub.project.service.ProjectService;
 import com.workflowhub.task.dto.CreateTaskRequest;
 import com.workflowhub.task.dto.TaskResponse;
-import com.workflowhub.task.mapper.TaskMapper;
 import com.workflowhub.task.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

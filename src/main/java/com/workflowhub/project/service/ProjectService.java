@@ -10,6 +10,8 @@ import com.workflowhub.project.exception.ProjectNotFoundException;
 import com.workflowhub.project.mapper.ProjectMapper;
 import com.workflowhub.project.repository.ProjectRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -40,9 +42,10 @@ public class ProjectService {
         return projectMapper.toResponse(savedProject);
     }
 
-    public Page<ProjectResponse> getAllProjects() {
-        Page<Project> projects = projectRepository.findAll();
-        return projectMapper.toResponseList(projects);
+    public Page<ProjectResponse> getAllProjects(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Project> projects = projectRepository.findAll(pageable);
+        return projects.map(projectMapper :: toResponse);
     }
 
     private Project findById(Long id) {
