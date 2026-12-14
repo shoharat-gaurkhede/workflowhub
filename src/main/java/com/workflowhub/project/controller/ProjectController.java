@@ -1,6 +1,7 @@
 package com.workflowhub.project.controller;
 
 
+import com.workflowhub.common.response.PageResponse;
 import com.workflowhub.project.dto.CreateProjectRequest;
 import com.workflowhub.project.dto.ProjectResponse;
 import com.workflowhub.project.dto.ProjectSummaryResponse;
@@ -10,12 +11,9 @@ import com.workflowhub.task.dto.CreateTaskRequest;
 import com.workflowhub.task.dto.TaskResponse;
 import com.workflowhub.task.service.TaskService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/projects")
@@ -65,8 +63,8 @@ public class ProjectController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<ProjectSummaryResponse>> getAllProjects(@RequestParam int page, @RequestParam int size) {
-        Page<ProjectSummaryResponse> response = projectService.getAllProjects(page , size);
+    public ResponseEntity<PageResponse<ProjectSummaryResponse>> getAllProjects(@RequestParam int page, @RequestParam int size) {
+        PageResponse<ProjectSummaryResponse> response = projectService.getAllProjects(page , size);
         return ResponseEntity.ok(response);
     }
 

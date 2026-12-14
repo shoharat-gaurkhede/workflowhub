@@ -1,6 +1,7 @@
 package com.workflowhub.project.service;
 
 
+import com.workflowhub.common.response.PageResponse;
 import com.workflowhub.project.dto.CreateProjectRequest;
 import com.workflowhub.project.dto.ProjectResponse;
 import com.workflowhub.project.dto.ProjectSummaryResponse;
@@ -43,10 +44,10 @@ public class ProjectService {
         return projectMapper.toResponse(savedProject);
     }
 
-    public Page<ProjectSummaryResponse> getAllProjects(int page, int size) {
+    public PageResponse<ProjectSummaryResponse> getAllProjects(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<Project> projects = projectRepository.findAll(pageable);
-        return projects.map(projectMapper :: toSummaryResponse);
+        return PageResponse.from(projects.map(projectMapper :: toSummaryResponse));
     }
 
     private Project findById(Long id) {
