@@ -1,6 +1,7 @@
 package com.workflowhub.project.service;
 
 
+import com.workflowhub.common.exception.InvalidPaginationException;
 import com.workflowhub.common.response.PageResponse;
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.ProjectStatus;
@@ -49,6 +50,9 @@ public class ProjectService {
     }
 
     public PageResponse<ProjectSummaryResponse> getAllProjects(String search,ProjectStatus status, Priority priority, int page, int size) {
+        if (page < 0) {throw new InvalidPaginationException("Page number cannot be negative");}
+        if (size < 1 || size > 100) {throw new InvalidPaginationException("Page size must be between 1 and 100");}
+        //TODO -- impliment min and max pages to avoid weird numbers
         Pageable pageable = PageRequest.of(page, size);
         Specification<Project> specification = ProjectSpecification.filter(status,priority,search);
         Page<Project> projects = projectRepository.findAll(specification,pageable);
