@@ -1,7 +1,8 @@
 package com.workflowhub.project.controller;
 
-
 import com.workflowhub.common.response.PageResponse;
+import com.workflowhub.domain.Priority;
+import com.workflowhub.domain.ProjectStatus;
 import com.workflowhub.project.dto.CreateProjectRequest;
 import com.workflowhub.project.dto.ProjectResponse;
 import com.workflowhub.project.dto.ProjectSummaryResponse;
@@ -63,8 +64,12 @@ public class ProjectController {
     }
 
     @GetMapping
-    public ResponseEntity<PageResponse<ProjectSummaryResponse>> getAllProjects(@RequestParam int page, @RequestParam int size) {
-        PageResponse<ProjectSummaryResponse> response = projectService.getAllProjects(page , size);
+    public ResponseEntity<PageResponse<ProjectSummaryResponse>> getAllProjects(@RequestParam(required = false) ProjectStatus status,
+                                                                               @RequestParam(required = false) Priority priority,
+                                                                               @RequestParam(required = false) String search,
+                                                                               @RequestParam(defaultValue = "0") int page,
+                                                                               @RequestParam(defaultValue = "10") int size) {
+        PageResponse<ProjectSummaryResponse> response = projectService.getAllProjects(search, status ,priority ,page , size);
         return ResponseEntity.ok(response);
     }
 

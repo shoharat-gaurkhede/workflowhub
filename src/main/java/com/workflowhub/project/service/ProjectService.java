@@ -2,6 +2,8 @@ package com.workflowhub.project.service;
 
 
 import com.workflowhub.common.response.PageResponse;
+import com.workflowhub.domain.Priority;
+import com.workflowhub.domain.ProjectStatus;
 import com.workflowhub.project.dto.CreateProjectRequest;
 import com.workflowhub.project.dto.ProjectResponse;
 import com.workflowhub.project.dto.ProjectSummaryResponse;
@@ -11,9 +13,11 @@ import com.workflowhub.project.exception.InvalidDateException;
 import com.workflowhub.project.exception.ProjectNotFoundException;
 import com.workflowhub.project.mapper.ProjectMapper;
 import com.workflowhub.project.repository.ProjectRepository;
+import com.workflowhub.project.specification.ProjectSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -44,9 +48,10 @@ public class ProjectService {
         return projectMapper.toResponse(savedProject);
     }
 
-    public PageResponse<ProjectSummaryResponse> getAllProjects(int page, int size) {
+    public PageResponse<ProjectSummaryResponse> getAllProjects(String search,ProjectStatus status, Priority priority, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<Project> projects = projectRepository.findAll(pageable);
+        Specification<Project> specification = ProjectSpecification.filter(status,priority,search);
+        Page<Project> projects = projectRepository.findAll(specification,pageable);
         return PageResponse.from(projects.map(projectMapper :: toSummaryResponse));
     }
 
