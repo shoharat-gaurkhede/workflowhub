@@ -1,14 +1,13 @@
 package com.workflowhub.task.controller;
 
+import com.workflowhub.common.response.PageResponse;
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
-import com.workflowhub.task.dto.CreateTaskRequest;
 import com.workflowhub.task.dto.TaskResponse;
 import com.workflowhub.task.dto.UpdateTaskRequest;
 import com.workflowhub.task.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -24,16 +23,10 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    @PostMapping
-    public ResponseEntity<TaskResponse> createTask(Long projectId,@Valid  @RequestBody CreateTaskRequest request) {
-         TaskResponse response = taskService.createTask(projectId, request);
-         return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
-
     @GetMapping
-    public ResponseEntity<Page<TaskResponse>> getAllTasks(@RequestParam(defaultValue = "0") int page,
+    public ResponseEntity<PageResponse<TaskResponse>> getAllTasks(@RequestParam(defaultValue = "0") int page,
                                                           @RequestParam(defaultValue = "10") int size) {
-        Page<TaskResponse> response = taskService.getAllTasks(page,size);
+        PageResponse<TaskResponse> response = taskService.getAllTasks(page,size);
         return ResponseEntity.ok(response);
     }
 

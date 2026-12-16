@@ -1,5 +1,7 @@
 package com.workflowhub.task.service;
 
+import com.workflowhub.common.exception.InvalidPaginationException;
+import com.workflowhub.common.response.PageResponse;
 import com.workflowhub.domain.Priority;
 import com.workflowhub.domain.TaskStatus;
 import com.workflowhub.project.entity.Project;
@@ -25,6 +27,9 @@ public class TaskService {
 
     private final TaskMapper taskMapper;
     private final ProjectRepository projectRepository;
+
+    private static final int MIN_PAGE_SIZE = 1;
+    private static final int MAX_PAGE_SIZE = 100;
 
     public TaskService(TaskRepository taskRepository, TaskMapper taskMapper,
                        ProjectRepository projectRepository) {
@@ -80,9 +85,11 @@ public class TaskService {
         return taskMapper.toResponseList(tasks);
     }
 
-    public Page<TaskResponse> getAllTasks(int page, int size) {
+    public PageResponse<TaskResponse> getAllTasks(int page, int size) {
+        if (page < 0) {throw new InvalidPaginationException("Page number cannot be negative");}
+        if (size < MIN_PAGE_SIZE || size > MAX_PAGE_SIZE) {throw new InvalidPaginationException("Page size must be between 1 and 100");}
         Pageable pageable = PageRequest.of(page, size);
-        Page<Task> taskPage = taskRepository.findAll(pageable);
-        return taskPage.map(taskMapper :: toResponse);
+        Page<Task> tasks = taskRepository.findAll(pageable);
+        return PageResponse.from(tasks.map(taskMapper :: toResponse));
     }
 }
